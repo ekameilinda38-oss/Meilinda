@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Bahasa Indonesia Kelas XI - 30 Soal Interaktif</title>
+    <style>
+        :root {
+            --primary: #b91c1c;
+            --primary-dark: #991b1b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        h1 { margin: 0; color: var(--primary); font-size: 1.75rem; }
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #fef2f2;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .section-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #fee2e2;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        .question-card {
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.04rem;
+        }
+        .options {
+            display: flex;
+            gap: 15px;
+        }
+        .option-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .option-btn:hover { background: #f1f5f9; }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #fee2e2;
+            color: var(--primary-dark);
+        }
+        .explanation {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .explanation.correct {
+            background: #dcfce7;
+            border-left: 4px solid var(--success);
+            color: #14532d;
+        }
+        .explanation.wrong {
+            background: #fee2e2;
+            border-left: 4px solid var(--danger);
+            color: #7f1d1d;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        #result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            background: #f0fdf4;
+            border: 2px solid var(--success);
+            text-align: center;
+        }
+        .score-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 10px 0;
+        }
+        @media (max-width: 600px) {
+            .student-info { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Asesmen Bahasa Indonesia Kelas XI</h1>
+        <p>Materi: <strong>Karya Tulis Ilmiah, Puisi, dan Teks Drama</strong> (30 Soal Benar/Salah). Pilih <strong>BENAR</strong> atau <strong>SALAH</strong>, lalu kirim jawaban untuk melihat pembahasan.</p>
+    </header>
+
+    <div class="student-info">
+        <div class="form-group">
+            <label for="nama">Nama Lengkap Siswa *</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+        <div class="form-group">
+            <label for="kelas">Kelas *</label>
+            <input type="text" id="kelas" placeholder="Contoh: XI-1 / XI Merdeka A" required>
+        </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitQuiz()">Kirim Jawaban & Lihat Pembahasan</button>
+
+    <div id="result-box">
+        <h2>Hasil Asesmen Anda</h2>
+        <div class="score-display" id="score-text">0 / 100</div>
+        <p id="detail-score"></p>
+        <p id="email-status" style="font-weight: 600; color: #b91c1c;"></p>
+    </div>
+</div>
+
+<script>
+    // GANTI URL DI BAWAH INI DENGAN ENDPOINT FORMSPREE ANDA
+    const FORMSPREE_URL = "GANTI_DENGAN_LINK_FORMSPREE_ANDA";
+
+    const questions = [
+        // 1-10: KARYA TULIS ILMIAH (KTI)
+        { topic: "Karya Tulis Ilmiah", q: "Karya tulis ilmiah bersifat objektif, sistematis, dan menggunakan bahasa baku sesuai kaidah kebahasaan.", a: true, exp: "Ciri utama karya tulis ilmiah adalah objektif (berdasarkan fakta/data), sistematis, logis, dan menggunakan ragam bahasa baku." },
+        { topic: "Karya Tulis Ilmiah", q: "Bagian abstrak dalam karya tulis ilmiah sebaiknya memuat kutipan panjang dan tabel statistik yang rinci.", a: false, exp: "Abstrak merupakan ringkasan singkat dan padat dari keseluruhan isi karya tulis ilmiah; tidak memuat kutipan panjang, tabel, atau gambar." },
+        { topic: "Karya Tulis Ilmiah", q: "Rumusan masalah dalam karya tulis ilmiah lazimnya disusun dalam bentuk kalimat tanya yang jelas dan terarah.", a: true, exp: "Rumusan masalah mengarahkan fokus penelitian dan umumnya dirumuskan dalam bentuk kalimat tanya yang operasional." },
+        { topic: "Karya Tulis Ilmiah", q: "Daftar pustaka disusun berdasarkan urutan kronologis tahun terbit buku dari yang paling lama ke terbaru.", a: false, exp: "Daftar pustaka disusun secara alfabetis berdasarkan nama belakang penulis (atau nama penulis sesuai format gaya selingkung), bukan urutan tahun." },
+        { topic: "Karya Tulis Ilmiah", q: "Hipotesis adalah jawaban sementara terhadap rumusan masalah penelitian yang kebenarannya masih perlu diuji melalui data.", a: true, exp: "Hipotesis berfungsi sebagai dugaan atau jawaban sementara yang akan dibuktikan melalui pengumpulan dan analisis data." },
+        { topic: "Karya Tulis Ilmiah", q: "Penggunaan kata ganti orang pertama 'aku' atau 'gue' sangat dianjurkan dalam penulisan karya tulis ilmiah formal.", a: false, exp: "Karya tulis ilmiah menggunakan sudut pandang objektif/impersonal atau istilah 'penulis'/'peneliti', bukan kata ganti informal seperti 'aku' atau 'gue'." },
+        { topic: "Karya Tulis Ilmiah", q: "Simpulan dalam karya tulis ilmiah harus menjawab rumusan masalah dan tidak boleh memunculkan data baru yang belum dibahas.", a: true, exp: "Simpulan merangkum temuan utama untuk menjawab rumusan masalah secara ringkas berdasarkan pembahasan yang sudah ada." },
+        { topic: "Karya Tulis Ilmiah", q: "Plagiarisme dapat dihindari dengan mencantumkan sumber rujukan secara jelas baik saat mengutip langsung maupun memparafrasekan gagasan.", a: true, exp: "Mencantumkan sitasi/rujukan pada kutipan langsung maupun parafrase adalah bentuk kejujuran akademik untuk menghindari plagiarisme." },
+        { topic: "Karya Tulis Ilmiah", q: "Latar belakang masalah cukup berisi pendapat pribadi penulis tanpa mengaitkannya dengan fakta atau urgensi topik.", a: false, exp: "Latar belakang menguraikan fakta, fenomena, kesenjangan, dan alasan pentingnya topik diteliti, bukan sekadar opini pribadi tanpa dasar." },
+        { topic: "Karya Tulis Ilmiah", q: "Metodologi penelitian menjelaskan pendekatan, teknik pengumpulan data, dan cara analisis data yang digunakan peneliti.", a: true, exp: "Bagian metode/metodologi memaparkan bagaimana penelitian dilaksanakan agar dapat dipahami dan diuji keabsahannya." },
+
+        // 11-20: PUISI
+        { topic: "Puisi", q: "Puisi dibangun atas unsur fisik (seperti diksi, imaji, majas, rima, dan tipografi) serta unsur batin (tema, rasa, nada, dan amanat).", a: true, exp: "Struktur puisi secara umum terbagi menjadi struktur fisik (bentuk/bunyi/bahasa) dan struktur batin (makna/sikap/pesan)." },
+        { topic: "Puisi", q: "Tipografi dalam puisi merujuk pada perwajahan atau tata letak baris, bait, dan penggunaan huruf kapital atau tanda baca.", a: true, exp: "Tipografi adalah susunan visual teks puisi pada halaman yang turut mendukung penekanan makna dan suasana." },
+        { topic: "Puisi", q: "Majas personifikasi memberikan sifat manusiawi kepada benda mati atau makhluk tak bernyawa.", a: true, exp: "Personifikasi mengumpamakan benda mati atau abstrak seolah-olah bertindak atau berperasaan seperti manusia, misalnya 'angin berbisik'." },
+        { topic: "Puisi", q: "Diksi dalam puisi dipilih semata-mata untuk memperpanjang kalimat agar memenuhi satu halaman penuh.", a: false, exp: "Puisi bersifat padat makna; pemilihan diksi mempertimbangkan ketepatan makna, nilai rasa, rima, dan efek estetis." },
+        { topic: "Puisi", q: "Citraan atau imaji penglihatan (imaji visual) membantu pembaca seolah-olah melihat objek atau peristiwa yang dilukiskan penyair.", a: true, exp: "Imaji visual membangkitkan kesan penglihatan melalui kata-kata yang menggambarkan warna, bentuk, cahaya, atau pemandangan." },
+        { topic: "Puisi", q: "Nada puisi sama persis dengan amanat, yaitu pesan moral yang selalu tertulis eksplisit di baris terakhir puisi.", a: false, exp: "Nada adalah sikap penyair terhadap pembaca/pokok persoalan (misalnya menggurui, sedih, menyindir), sedangkan amanat adalah pesan yang sering tersirat." },
+        { topic: "Puisi", q: "Rima adalah persamaan bunyi pada kata-kata di dalam puisi, baik di awal, tengah, maupun akhir baris.", a: true, exp: "Rima mencakup pengulangan atau kesamaan bunyi untuk menciptakan musikalitas dan keselarasan dalam puisi." },
+        { topic: "Puisi", q: "Amanat dalam sebuah puisi selalu tunggal dan tidak pernah memungkinkan adanya penafsiran pembaca.", a: false, exp: "Puisi bersifat polisemi/multitafsir sehingga pembaca dapat menangkap amanat yang relevan dengan konteks dan penghayatannya." },
+        { topic: "Puisi", q: "Suasana puisi berkaitan dengan keadaan jiwa pembaca yang tercipta setelah membaca puisi tersebut.", a: true, exp: "Suasana (feeling/mood) adalah kondisi perasaan yang ditimbulkan pada pembaca, seperti haru, mencekam, atau khidmat." },
+        { topic: "Puisi", q: "Majas hiperbola adalah gaya bahasa yang melebih-lebihkan suatu kenyataan untuk memberi kesan dramatis atau emosional.", a: true, exp: "Hiperbola menyatakan sesuatu secara berlebihan (misalnya 'air matanya membanjiri kamar') untuk memperkuat penekanan." },
+
+        // 21-30: TEKS DRAMA
+        { topic: "Teks Drama", q: "Teks drama dirancang untuk dipentaskan dan mengutamakan konflik serta dialog antar tokoh.", a: true, exp: "Drama memiliki hakikat sebagai karya sastra yang berorientasi pada pementasan dengan konflik dan dialog sebagai penggerak cerita." },
+        { topic: "Teks Drama", q: "Kramagung atau petunjuk pementasan berfungsi memberi arahan perilaku, ekspresi, latar, atau tindakan tokoh di atas pentas.", a: true, exp: "Petunjuk teknis/kramagung (biasanya bercetak miring atau dalam tanda kurung) memandu aktor dan sutradara dalam membawakan adegan." },
+        { topic: "Teks Drama", q: "Dialog dalam drama tidak perlu menggambarkan karakter tokoh karena watak tokoh hanya diketahui dari judul drama.", a: false, exp: "Dialog sangat menentukan penokohan; pilihan kata, intonasi, dan respons tokoh mencerminkan sifat serta konflik batin mereka." },
+        { topic: "Teks Drama", q: "Struktur alur drama umumnya meliputi orientasi (pengenalan), komplikasi (munculnya konflik), klimaks, resolusi, dan koda/ending.", a: true, exp: "Tahapan dramatik bergerak dari pengenalan situasi dan tokoh menuju pemunculan konflik, puncak konflik (klimaks), hingga penyelesaian." },
+        { topic: "Teks Drama", q: "Monolog adalah percakapan yang dilakukan oleh minimal empat tokoh secara bergantian di atas panggung.", a: false, exp: "Monolog adalah tuturan/wacana oleh satu tokoh yang mengungkapkan pikiran atau perasaannya sendiri; percakapan dua orang atau lebih disebut dialog." },
+        { topic: "Teks Drama", q: "Konflik batin terjadi ketika seorang tokoh mengalami pertentangan antara keinginan, prinsip, atau perasaan di dalam dirinya sendiri.", a: true, exp: "Konflik batin merupakan pergulatan psikologis dalam diri tokoh, misalnya dilema antara kewajiban dan perasaan." },
+        { topic: "Teks Drama", q: "Prolog adalah bagian pembuka sebelum drama berlangsung yang biasanya mengantarkan latar, situasi awal, atau pengantar cerita.", a: true, exp: "Prolog berfungsi membuka pementasan dan memberi konteks awal kepada penonton, sedangkan epilog berada di bagian penutup." },
+        { topic: "Teks Drama", q: "Epilog adalah bagian awal drama yang berisi perkenalan nama-nama pemeran dan harga tiket pertunjukan.", a: false, exp: "Epilog adalah bagian penutup drama yang sering berisi kesimpulan, refleksi, atau amanat setelah peristiwa utama selesai." },
+        { topic: "Teks Drama", q: "Klimaks merupakan titik puncak konflik dalam drama ketika ketegangan mencapai tingkat tertinggi sebelum menuju penyelesaian.", a: true, exp: "Klimaks adalah puncak masalah yang menentukan arah penyelesaian konflik dalam alur cerita drama." },
+        { topic: "Teks Drama", q: "Dalam pementasan drama, vokal, artikulasi, gestur, dan blocking berperan penting menyampaikan maksud naskah kepada penonton.", a: true, exp: "Keberhasilan pementasan drama didukung olah vokal/artikulasi yang jelas serta gerak tubuh (gestur) dan penempatan posisi (blocking) yang tepat." }
+    ];
+
+    const userAnswers = new Array(questions.length).fill(null);
+
+    const quizContainer = document.getElementById('quiz-container');
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+            <span class="section-badge">${item.topic}</span>
+            <div class="question-title">${index + 1}. ${item.q}</div>
+            <div class="options">
+                <div class="option-btn" id="btn-${index}-true" onclick="selectOption(${index}, true)">BENAR</div>
+                <div class="option-btn" id="btn-${index}-false" onclick="selectOption(${index}, false)">SALAH</div>
+            </div>
+            <div class="explanation" id="exp-${index}"></div>
+        `;
+        quizContainer.appendChild(card);
+    });
+
+    function selectOption(qIndex, value) {
+        if (document.getElementById('submit-btn').disabled) return;
+        userAnswers[qIndex] = value;
+        document.getElementById(`btn-${qIndex}-true`).classList.toggle('selected', value === true);
+        document.getElementById(`btn-${qIndex}-false`).classList.toggle('selected', value === false);
+    }
+
+    async function submitQuiz() {
+        const nama = document.getElementById('nama').value.trim();
+        const kelas = document.getElementById('kelas').value.trim();
+
+        if (!nama || !kelas) {
+            alert("Harap isi Nama Lengkap dan Kelas terlebih dahulu!");
+            return;
+        }
+
+        if (userAnswers.includes(null)) {
+            const confirmSubmit = confirm("Masih ada soal yang belum dijawab. Yakin ingin mengumpulkan sekarang?");
+            if (!confirmSubmit) return;
+        }
+
+        let correctCount = 0;
+        let detailReport = "";
+
+        questions.forEach((item, index) => {
+            const expDiv = document.getElementById(`exp-${index}`);
+            const userAns = userAnswers[index];
+            const isCorrect = userAns === item.a;
+
+            if (isCorrect) correctCount++;
+
+            const userText = userAns === null ? "Tidak Dijawab" : (userAns ? "BENAR" : "SALAH");
+            const keyText = item.a ? "BENAR" : "SALAH";
+
+            expDiv.style.display = "block";
+            expDiv.className = `explanation ${isCorrect ? 'correct' : 'wrong'}`;
+            expDiv.innerHTML = `
+                <strong>${isCorrect ? '✔ Jawaban Anda Tepat!' : '✘ Jawaban Anda Kurang Tepat.'}</strong> 
+                (Kunci: ${keyText})<br>
+                <em>Pembahasan:</em> ${item.exp}
+            `;
+
+            detailReport += `Soal ${index + 1} [${item.topic}]: ${isCorrect ? 'Benar' : 'Salah'} (Siswa: ${userText} | Kunci: ${keyText})\n`;
+        });
+
+        const finalScore = Math.round((correctCount / questions.length) * 100);
+
+        document.getElementById('submit-btn').disabled = true;
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('score-text').innerText = `${finalScore} / 100`;
+        document.getElementById('detail-score').innerText = `Benar: ${correctCount} dari ${questions.length} soal`;
+        document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
+
+        const emailStatus = document.getElementById('email-status');
+        if (FORMSPREE_URL === "GANTI_DENGAN_LINK_FORMSPREE_ANDA" || !FORMSPREE_URL) {
+            emailStatus.innerText = "Catatan: URL Formspree belum diatur, hasil hanya ditampilkan di layar.";
+            return;
+        }
+
+        emailStatus.innerText = "Sedang mengirim hasil ke email guru...";
+
+        try {
+            const response = await fetch(FORMSPREE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    Mata_Pelajaran: "Bahasa Indonesia Kelas XI (KTI, Puisi, Drama)",
+                    Nama_Siswa: nama,
+                    Kelas: kelas,
+                    Nilai_Akhir: finalScore,
+                    Jumlah_Benar: `${correctCount} dari ${questions.length}`,
+                    Rincian_Jawaban: detailReport
+                })
+            });
+
+            if (response.ok) {
+                emailStatus.innerText = "✔ Hasil asesmen berhasil dikirim ke email guru!";
+            } else {
+                emailStatus.innerText = "⚠ Gagal mengirim email. Silakan screenshot hasil ini sebagai bukti.";
+            }
+        } catch (error) {
+            emailStatus.innerText = "⚠ Terjadi kesalahan jaringan saat mengirim email.";
+        }
+    }
+</script>
+
+</body>
+</html>
